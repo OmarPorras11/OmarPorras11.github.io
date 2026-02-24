@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Omar Porras | Travel & Memories</title>
+<meta name="description" content="Travel experiences, memories lived, and stories from around the world by Omar Porras.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<style>
+/* ========== RESET & BASE ========== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #0a0a0f;
+  --dark: #0d0d14;
+  --dark-card: #12121c;
+  --dark-border: #1e1e30;
+  --blue: #0066ff;
+  --blue-light: #3388ff;
+  --blue-glow: rgba(0, 102, 255, 0.15);
+  --violet: #7c3aed;
+  --violet-light: #a78bfa;
+  --violet-glow: rgba(124, 58, 237, 0.15);
+  --gradient: linear-gradient(135deg, var(--blue), var(--violet));
+  --text: #e4e4eb;
+  --text-muted: #8888a0;
+  --text-dim: #55556a;
+  --white: #ffffff;
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dark-border) var(--black);
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--black);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--violet);
+  color: var(--white);
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--dark-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--violet); }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ========== NAVIGATION ========== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--dark-border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gradient);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-links a.active {
+  color: var(--white);
+}
+
+.nav-cta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white) !important;
+  background: var(--gradient);
+  padding: 8px 20px;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px var(--blue-glow);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    max-width: 320px;
+    height: 100vh;
+    background: var(--dark);
+    flex-direction: column;
+    padding: 80px 32px 32px;
+    gap: 24px;
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border-left: 1px solid var(--dark-border);
+  }
+  .nav-links.open { right: 0; }
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: -1;
+  }
+  .nav-overlay.open { opacity: 1; visibility: visible; }
+}
+
+/* ========== BLOG HERO ========== */
+.blog-hero {
+  padding: 160px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(0, 102, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(124, 58, 237, 0.06) 0%, transparent 50%);
+}
+
+.blog-hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(30, 30, 48, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 30, 48, 0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.blog-hero-content {
+  position: relative;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.blog-hero-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.blog-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.blog-hero p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.blog-hero .gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========== BLOG FILTERS ========== */
+.blog-filters {
+  padding: 0 0 60px;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--dark-border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue-light);
+}
+
+.filter-btn.active {
+  background: var(--gradient);
+  border-color: transparent;
+  color: var(--white);
+}
+
+/* ========== BLOG POSTS GRID ========== */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 32px;
+  padding-bottom: 120px;
+}
+
+@media (max-width: 480px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========== POST CARD ========== */
+.post-card {
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: cardIn 0.6s ease forwards;
+}
+
+.post-card:nth-child(1) { animation-delay: 0.1s; }
+.post-card:nth-child(2) { animation-delay: 0.2s; }
+.post-card:nth-child(3) { animation-delay: 0.3s; }
+.post-card:nth-child(4) { animation-delay: 0.4s; }
+.post-card:nth-child(5) { animation-delay: 0.5s; }
+.post-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.post-card:hover {
+  border-color: rgba(0, 102, 255, 0.3);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.post-card:hover .post-img img {
+  transform: scale(1.05);
+}
+
+.post-img {
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  position: relative;
+}
+
+.post-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.post-img-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(transparent, var(--dark-card));
+}
+
+.post-category {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.post-category.travel {
+  background: rgba(0, 102, 255, 0.2);
+  color: var(--blue-light);
+  border: 1px solid rgba(0, 102, 255, 0.3);
+}
+
+.post-category.memories {
+  background: rgba(124, 58, 237, 0.2);
+  color: var(--violet-light);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+.post-category.adventure {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.post-category.reflection {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.post-body {
+  padding: 24px 28px 28px;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.post-date {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.post-location {
+  font-size: 0.75rem;
+  color: var(--blue-light);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.post-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.post-card:hover .post-title {
+  color: var(--blue-light);
+}
+
+.post-excerpt {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.post-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--blue-light);
+  transition: gap 0.3s ease;
+}
+
+.post-card:hover .post-read-more {
+  gap: 10px;
+}
+
+/* ========== FEATURED POST ========== */
+.featured-post {
+  margin-bottom: 60px;
+}
+
+.featured-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  animation: cardIn 0.6s ease forwards;
+}
+
+.featured-card:hover {
+  border-color: rgba(0, 102, 255, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+}
+
+.featured-card:hover .post-img img {
+  transform: scale(1.05);
+}
+
+.featured-card .post-img {
+  height: 100%;
+  min-height: 360px;
+}
+
+.featured-card .post-body {
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-card .post-title {
+  font-size: 1.6rem;
+}
+
+.featured-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fbbf24;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+
+@media (max-width: 768px) {
+  .featured-card {
+    grid-template-columns: 1fr;
+  }
+  .featured-card .post-img {
+    min-height: 250px;
+  }
+}
+
+/* ========== EMPTY STATE ========== */
+.blog-empty {
+  text-align: center;
+  padding: 80px 20px;
+  grid-column: 1 / -1;
+}
+
+.blog-empty-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: var(--violet-glow);
+  color: var(--violet-light);
+}
+
+.blog-empty h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.blog-empty p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ========== NEWSLETTER ========== */
+.newsletter {
+  padding: 0 0 120px;
+}
+
+.newsletter-card {
+  padding: 60px;
+  background: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  border-radius: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gradient);
+}
+
+.newsletter-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0, 102, 255, 0.06) 0%, transparent 50%);
+}
+
+.newsletter-content {
+  position: relative;
+}
+
+.newsletter-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.newsletter-content p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 12px;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.newsletter-form input {
+  flex: 1;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--dark-border);
+  border-radius: 10px;
+  color: var(--white);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.newsletter-form input:focus {
+  border-color: var(--blue);
+}
+
+.newsletter-form button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: var(--gradient);
+  color: var(--white);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.newsletter-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 102, 255, 0.3);
+}
+
+@media (max-width: 480px) {
+  .newsletter-form {
+    flex-direction: column;
+  }
+  .newsletter-card {
+    padding: 40px 24px;
+  }
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  padding: 40px 0;
+  border-top: 1px solid var(--dark-border);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-links a {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover { color: var(--white); }
+
+.footer-built {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.footer-built .gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="dot"></span>
+      Omar Porras
+    </a>
+    <div class="nav-overlay" id="navOverlay"></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+      <li><a href="index.html#contact" class="nav-cta">Let's Talk</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ BLOG HERO ============ -->
+<section class="blog-hero">
+  <div class="blog-hero-bg"></div>
+  <div class="blog-hero-grid"></div>
+  <div class="container">
+    <div class="blog-hero-content">
+      <span class="blog-hero-label">The Blog</span>
+      <h1>Travel, Memories &amp; <span class="gradient-text">Life Lived</span></h1>
+      <p>
+        Stories from the places I've been, the people I've met, and the moments
+        that shaped who I am. Every trip is a lesson, every memory a treasure.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILTERS ============ -->
+<section class="blog-filters">
+  <div class="container">
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Stories</button>
+      <button class="filter-btn" data-filter="travel">Travel</button>
+      <button class="filter-btn" data-filter="memories">Memories</button>
+      <button class="filter-btn" data-filter="adventure">Adventure</button>
+      <button class="filter-btn" data-filter="reflection">Reflections</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED POST ============ -->
+<section class="featured-post">
+  <div class="container">
+    <div class="featured-card" data-category="travel">
+      <div class="post-img">
+        <img src="rejkiavik.jpeg" alt="Reykjavik, Iceland">
+        <div class="post-img-overlay"></div>
+        <span class="post-category travel">Travel</span>
+      </div>
+      <div class="post-body">
+        <div class="featured-label">
+          <i data-lucide="star" style="width:12px;height:12px"></i>
+          Featured Story
+        </div>
+        <div class="post-meta">
+          <span class="post-date">
+            <i data-lucide="calendar" style="width:13px;height:13px"></i>
+            2025
+          </span>
+          <span class="post-location">
+            <i data-lucide="map-pin" style="width:13px;height:13px"></i>
+            Reykjavik, Iceland
+          </span>
+        </div>
+        <h2 class="post-title">Iceland: Where Fire Meets Ice</h2>
+        <p class="post-excerpt">
+          Standing in Reykjavik, surrounded by a landscape that feels like another planet. Iceland taught me that the most powerful experiences come from stepping completely outside your comfort zone. Between the volcanic terrain, the northern lights, and the raw beauty of nature — this trip changed my perspective on what's possible.
+        </p>
+        <span class="post-read-more">
+          Read Full Story
+          <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BLOG GRID ============ -->
+<div class="container">
+  <div class="blog-grid" id="blogGrid">
+
+    <!-- Post 2 -->
+    <article class="post-card" data-category="memories">
+      <div class="post-img">
+        <img src="portada 1.png" alt="Sunset memories">
+        <div class="post-img-overlay"></div>
+        <span class="post-category memories">Memories</span>
+      </div>
+      <div class="post-body">
+        <div class="post-meta">
+          <span class="post-date">
+            <i data-lucide="calendar" style="width:13px;height:13px"></i>
+            2025
+          </span>
+          <span class="post-location">
+            <i data-lucide="map-pin" style="width:13px;height:13px"></i>
+            By the Ocean
+          </span>
+        </div>
+        <h3 class="post-title">Sunsets That Remind You to Keep Going</h3>
+        <p class="post-excerpt">
+          There are moments in life when you stop and realize that everything is exactly where it should be. This sunset was one of those moments. A reminder that the journey is just as important as the destination.
+        </p>
+        <span class="post-read-more">
+          Read More
+          <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </span>
+      </div>
+    </article>
+
+    <!-- Post 3 -->
+    <article class="post-card" data-category="reflection">
+      <div class="post-img">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg, rgba(0,102,255,0.15), rgba(124,58,237,0.15));display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="compass" style="width:48px;height:48px;color:var(--blue-light);opacity:0.5;"></i>
+        </div>
+        <div class="post-img-overlay"></div>
+        <span class="post-category reflection">Reflection</span>
+      </div>
+      <div class="post-body">
+        <div class="post-meta">
+          <span class="post-date">
+            <i data-lucide="calendar" style="width:13px;height:13px"></i>
+            2025
+          </span>
+        </div>
+        <h3 class="post-title">Why Traveling Makes You a Better Builder</h3>
+        <p class="post-excerpt">
+          Every culture you experience, every challenge you face on the road, sharpens your ability to think creatively and adapt. Traveling isn't just leisure — it's the ultimate masterclass in problem-solving and empathy.
+        </p>
+        <span class="post-read-more">
+          Read More
+          <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </span>
+      </div>
+    </article>
+
+    <!-- Post 4 -->
+    <article class="post-card" data-category="adventure">
+      <div class="post-img">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg, rgba(34,197,94,0.1), rgba(0,102,255,0.1));display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="mountain" style="width:48px;height:48px;color:#4ade80;opacity:0.5;"></i>
+        </div>
+        <div class="post-img-overlay"></div>
+        <span class="post-category adventure">Adventure</span>
+      </div>
+      <div class="post-body">
+        <div class="post-meta">
+          <span class="post-date">
+            <i data-lucide="calendar" style="width:13px;height:13px"></i>
+            Coming Soon
+          </span>
+        </div>
+        <h3 class="post-title">The Next Destination</h3>
+        <p class="post-excerpt">
+          There's always a next trip to plan, a next mountain to climb, a next story to tell. Stay tuned for new adventures and the lessons they bring along the way.
+        </p>
+        <span class="post-read-more">
+          Coming Soon
+          <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </span>
+      </div>
+    </article>
+
+    <!-- Post 5 -->
+    <article class="post-card" data-category="travel">
+      <div class="post-img">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg, rgba(0,102,255,0.12), rgba(124,58,237,0.08));display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="plane" style="width:48px;height:48px;color:var(--violet-light);opacity:0.5;"></i>
+        </div>
+        <div class="post-img-overlay"></div>
+        <span class="post-category travel">Travel</span>
+      </div>
+      <div class="post-body">
+        <div class="post-meta">
+          <span class="post-date">
+            <i data-lucide="calendar" style="width:13px;height:13px"></i>
+            Coming Soon
+          </span>
+        </div>
+        <h3 class="post-title">Stories From the Road</h3>
+        <p class="post-excerpt">
+          More travel stories and experiences are on the way. From local street food to unforgettable landscapes — every journey adds a new chapter to the story.
+        </p>
+        <span class="post-read-more">
+          Coming Soon
+          <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </span>
+      </div>
+    </article>
+
+    <!-- Post 6 -->
+    <article class="post-card" data-category="memories">
+      <div class="post-img">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg, rgba(124,58,237,0.12), rgba(251,191,36,0.08));display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="camera" style="width:48px;height:48px;color:#fbbf24;opacity:0.5;"></i>
+        </div>
+        <div class="post-img-overlay"></div>
+        <span class="post-category memories">Memories</span>
+      </div>
+      <div class="post-body">
+        <div class="post-meta">
+          <span class="post-date">
+            <i data-lucide="calendar" style="width:13px;height:13px"></i>
+            Coming Soon
+          </span>
+        </div>
+        <h3 class="post-title">Through the Lens</h3>
+        <p class="post-excerpt">
+          Photography captures what words sometimes can't. A collection of moments frozen in time — each photo telling its own story of people, places, and feelings.
+        </p>
+        <span class="post-read-more">
+          Coming Soon
+          <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+        </span>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-card">
+      <div class="newsletter-bg"></div>
+      <div class="newsletter-content">
+        <h3>Don't Miss a Story</h3>
+        <p>Get notified when new travel stories and reflections are published. No spam, just real experiences.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="your@email.com" required>
+          <button type="submit">
+            <i data-lucide="send" style="width:16px;height:16px"></i>
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-copy">&copy; 2025 Omar Porras. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="blog.html">Blog</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/omar-porras-gamboa/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <span class="footer-built">Built with <span class="gradient-text">AI</span> &amp; ambition</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+// Initialize Lucide
+lucide.createIcons();
+
+// Mobile nav
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+const navOverlay = document.getElementById('navOverlay');
+
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  navOverlay.classList.toggle('open');
+});
+
+navOverlay.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  navOverlay.classList.remove('open');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navOverlay.classList.remove('open');
+  });
+});
+
+// Filter functionality
+const filterBtns = document.querySelectorAll('.filter-btn');
+const allCards = document.querySelectorAll('.post-card, .featured-card');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const filter = btn.dataset.filter;
+
+    allCards.forEach(card => {
+      if (filter === 'all' || card.dataset.category === filter) {
+        card.style.display = '';
+        card.style.animation = 'none';
+        card.offsetHeight; // trigger reflow
+        card.style.animation = 'cardIn 0.5s ease forwards';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    // Show featured section or hide it
+    const featuredSection = document.querySelector('.featured-post');
+    const featuredCard = featuredSection.querySelector('.featured-card');
+    if (filter === 'all' || featuredCard.dataset.category === filter) {
+      featuredSection.style.display = '';
+    } else {
+      featuredSection.style.display = 'none';
+    }
+  });
+});
+
+// Newsletter form
+document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('button');
+  const original = btn.innerHTML;
+  btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;"><i data-lucide="check" style="width:16px;height:16px;"></i> Subscribed!</span>';
+  btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+  lucide.createIcons();
+  setTimeout(() => {
+    btn.innerHTML = original;
+    btn.style.background = '';
+    lucide.createIcons();
+    this.reset();
+  }, 3000);
+});
+</script>
+
+</body>
+</html>
